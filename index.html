@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Vannu Effect 💕</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ── Base ───────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #f7a8c9, #fbc2eb, #ff9ecf, #ffc3e6);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ══════════════════════════════════════
+   SCREEN 1 — PASSWORD
+══════════════════════════════════════ */
+.password-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(-45deg, #f7a8c9, #fbc2eb, #ff9ecf, #ffc3e6);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.password-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lock-icon {
+    font-size: 3.5rem;
+    animation: floatIcon 3s ease-in-out infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+}
+
+.password-screen h1 {
+    font-size: 2.2rem;
+    color: white;
+    text-shadow: 0 2px 12px rgba(180,40,80,0.25);
+    margin-bottom: 4px;
+}
+
+.password-screen p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: white;
+}
+
+.password-screen input {
+    padding: 13px 22px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    border: none;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 2px;
+    width: 220px;
+    margin-top: 4px;
+}
+
+.password-screen button {
+    padding: 13px 35px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #ff4ecb, #ff006e);
+    color: white;
+    font-size: 1.15rem;
+    font-family: 'Cormorant Garamond', serif;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,0,110,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.password-screen button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 28px rgba(255,0,110,0.5);
+}
+
+#errorMessage {
+    color: #7a0030;
+    font-size: 1rem;
+    min-height: 22px;
+    margin-top: 4px;
+}
+
+/* ══════════════════════════════════════
+   SCREEN 2 — LOVE LETTER
+══════════════════════════════════════ */
+.letter-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: linear-gradient(-45deg, #f7a8c9, #fbc2eb, #ff9ecf, #ffc3e6);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.petals-fixed {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.letter-page-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px 70px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.letter-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 16px rgba(180,40,80,0.3);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.letter-open-hint {
+    font-size: 1rem;
+    color: white;
+    opacity: 0.85;
+    margin-bottom: 34px;
+    animation: pulse 2s ease-in-out infinite;
+    transition: opacity 0.5s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+}
+
+/* ── Envelope ── */
+.envelope-wrap {
+    perspective: 1000px;
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+}
+
+.envelope {
+    width: 280px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+    margin: 0 auto;
+}
+
+.envelope-wrap:hover .envelope {
+    transform: scale(1.05) translateY(-6px);
+}
+
+.env-body {
+    width: 280px;
+    height: 180px;
+    background: linear-gradient(145deg, #fff0f5, #ffe6ef);
+    border-radius: 4px 4px 16px 16px;
+    border: 1.5px solid #f5adc4;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 14px 44px rgba(200,60,100,0.28);
+}
+
+.env-flap {
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 282px;
+    height: 100px;
+    clip-path: polygon(0 0, 50% 68%, 100% 0);
+    background: linear-gradient(160deg, #fce8f0, #f9c8db);
+    border: 1.5px solid #f5adc4;
+    transform-origin: top center;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+}
+
+.env-flap.open {
+    transform: rotateX(-180deg);
+}
+
+.env-seal {
+    position: absolute;
+    bottom: -21px; left: 50%;
+    transform: translateX(-50%);
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #e8567a, #c0304e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 16px rgba(180,40,70,0.42);
+    z-index: 10;
+    border: 2.5px solid #fff0f5;
+    transition: transform 0.4s ease;
+}
+
+.envelope-wrap:hover .env-seal {
+    transform: translateX(-50%) rotate(15deg) scale(1.12);
+}
+
+/* ── Letter Card ── */
+.letter-card {
+    width: 310px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-28px);
+    transition:
+        max-height 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity    0.6s ease 0.45s,
+        transform  0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 14px auto 0;
+}
+
+.letter-card.visible {
+    max-height: 950px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-inner {
+    background: #fff9fb;
+    border: 1.5px solid #f5c2d0;
+    border-radius: 12px;
+    padding: 36px 30px 30px;
+    box-shadow:
+        0 18px 52px rgba(200,60,100,0.16),
+        0 2px 12px rgba(200,60,100,0.1);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+
+/* Ruled lines on paper */
+.letter-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 30px; right: 30px; bottom: 0;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        #fce8ee 27px,
+        #fce8ee 28.5px
+    );
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.letter-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: #c0607a;
+    text-align: right;
+    margin-bottom: 16px;
+    letter-spacing: 0.4px;
+    position: relative; z-index: 1;
+}
+
+.letter-salutation {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #b03060;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+}
+
+.letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #4a2030;
+    font-style: italic;
+    position: relative; z-index: 1;
+}
+
+.letter-body p { margin-bottom: 14px; }
+
+.letter-deco {
+    text-align: center;
+    font-size: 17px;
+    margin: 10px 0 4px;
+    letter-spacing: 7px;
+    position: relative; z-index: 1;
+}
+
+.letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: #b03060;
+    text-align: right;
+    margin-top: 16px;
+    position: relative; z-index: 1;
+}
+
+/* Continue button */
+.continue-btn {
+    display: block;
+    margin: 22px auto 0;
+    padding: 16px 44px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff4ecb, #ff006e);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 26px rgba(255,0,110,0.38);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    opacity: 0;
+    animation: fadeInBtn 0.7s ease 1.3s forwards;
+}
+
+@keyframes fadeInBtn {
+    to { opacity: 1; }
+}
+
+.continue-btn:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 10px 32px rgba(255,0,110,0.48);
+}
+
+/* ══════════════════════════════════════
+   SCREEN 3 — MAIN CONTENT
+══════════════════════════════════════ */
+#mainContent {
+    padding-top: 20px;
+}
+
+#mainContent h1 {
+    font-size: 2.5rem;
+    padding-top: 40px;
+    text-shadow: 0 2px 14px rgba(180,40,80,0.25);
+}
+
+.since {
+    font-size: 1.3rem;
+    margin-bottom: 50px;
+    margin-top: 10px;
+}
+
+.section {
+    margin-bottom: 90px;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section h2 {
+    font-size: 1.9rem;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(180,40,80,0.2);
+}
+
+.gallery.single img {
+    width: 80%;
+    max-width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.love-note {
+    max-width: 700px;
+    margin: auto;
+}
+
+.proposal-note {
+    font-size: 1.3rem;
+    line-height: 1.9;
+    margin: 20px;
+}
+
+.proposal {
+    font-size: 2rem;
+    color: #ff006e;
+    margin-top: 25px;
+    min-height: 50px;
+}
+
+.us-heading { margin-top: 50px; }
+
+.yes-btn {
+    margin-top: 35px;
+    padding: 18px 55px;
+    font-size: 1.7rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff4ecb, #ff006e);
+    color: white;
+    cursor: pointer;
+    animation: subtleShake 3s infinite;
+    box-shadow: 0 6px 24px rgba(255,0,110,0.38);
+    transition: 0.3s;
+}
+
+@keyframes subtleShake {
+    0%,100% { transform: rotate(0); }
+    2%       { transform: rotate(-2deg); }
+    4%       { transform: rotate(2deg); }
+    6%       { transform: rotate(-1deg); }
+    8%       { transform: rotate(1deg); }
+    10%      { transform: rotate(0); }
+}
+
+.slideshow {
+    max-width: 350px;
+    margin: 30px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+}
+
+.slide {
+    width: 100%;
+    border-radius: 20px;
+    display: none;
+}
+
+.slide.active { display: block; }
+
+/* ── Floating Petals ── */
+.floating-petal {
+    position: fixed;
+    top: -30px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── Fireworks ── */
+.firework {
+    position: fixed;
+    width: 6px; height: 6px;
+    background: gold;
+    border-radius: 50%;
+    z-index: 9999;
+}
+
+/* ── YES Screen ── */
+.yes-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #f7a8c9, #fbc2eb, #ff9ecf, #ffc3e6);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+.yes-screen h1 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 4px 20px rgba(255,0,110,0.4);
+}
+
+.yes-screen p {
+    font-size: 1.5rem;
+    color: white;
+    margin-top: 14px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SCREEN 1 — PASSWORD
+══════════════════════════════════════ -->
+<div id="passwordScreen" class="password-screen">
+    <div class="password-box">
+        <div class="lock-icon">🔐</div>
+        <h1>Only For You 💌</h1>
+        <p>Enter our special date</p>
+        <input type="password" id="passwordInput" placeholder="DDMMYYYY"
+               onkeydown="if(event.key==='Enter') checkPassword()">
+        <button onclick="checkPassword()">Enter 💕</button>
+        <p id="errorMessage"></p>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — LOVE LETTER
+══════════════════════════════════════ -->
+<div id="letterScreen" class="letter-screen" style="display:none;">
+
+    <div class="petals-fixed" id="bgPetals"></div>
+
+    <div class="letter-page-inner">
+
+        <p class="letter-page-title">A Letter For You 💌</p>
+        <p class="letter-open-hint" id="openHint">✉️ tap the envelope to open</p>
+
+        <div class="envelope-wrap" id="envelopeWrap" onclick="openEnvelope()"
+             role="button" aria-label="Open love letter">
+            <div class="envelope">
+                <div class="env-flap" id="flap"></div>
+                <div class="env-body">
+                    <div class="env-seal" id="seal">💌</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="letter-card" id="letterCard">
+            <div class="letter-inner">
+                <p class="letter-date">29 October 2021 — forever</p>
+                <p class="letter-salutation">My dearest Vannu,</p>
+                <div class="letter-body">
+                    <p>From the very first moment I met you, something in my heart just knew — you were the one I had been waiting for without even knowing it.</p>
+                    <p>You have this rare, quiet magic about you. The way your eyes light up when you laugh, the warmth you carry so effortlessly — it makes every ordinary day feel like something worth remembering.</p>
+                    <p>Loving you has never felt like a choice. It feels like breathing. Like home. Like the one thing in this world that makes perfect, undeniable sense.</p>
+                    <p>I am so grateful that our story began on that beautiful October day. And I promise — every chapter that follows, I want to write with you.</p>
+                </div>
+                <div class="letter-deco">🌸 💕 🌸</div>
+                <p class="letter-sign">Yours, always &amp; only 💍</p>
+            </div>
+            <button class="continue-btn" onclick="goToMainSite()">
+                Continue to our world 💕
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3 — MAIN CONTENT
+══════════════════════════════════════ -->
+<div id="mainContent" style="display:none;">
+
+    <h1>The Vannu Effect 💕</h1>
+    <p class="since">
+        Since 29 October 2021 💘<br>
+        <span id="dayCounter"></span>
+    </p>
+
+    <!-- Him -->
+    <div class="section">
+        <h2>Him</h2>
+        <div class="gallery single">
+            <img src="IMG_0787.JPG" alt="Him">
+        </div>
+    </div>
+
+    <!-- Her -->
+    <div class="section">
+        <h2>Her</h2>
+        <div class="gallery single">
+            <img src="IMG_6937.JPG" alt="Her">
+        </div>
+    </div>
+
+    <!-- Love Note + Us -->
+    <div class="section">
+        <div class="love-note">
+            <h2>For You 💌</h2>
+            <p class="proposal-note">
+                Loving you has been the most beautiful chapter of my life.
+                You became my peace, my strength, and my forever.
+            </p>
+            <p class="proposal-note">
+                No matter where life takes us,
+                I want it to take us there together.
+            </p>
+            <h3 class="proposal typing" id="proposalText"></h3>
+            <button class="yes-btn" onclick="celebration()">YES 💕</button>
+        </div>
+        <h2 class="us-heading">Us</h2>
+        <div class="slideshow">
+            <img class="slide active" src="IMG_6952.JPG">
+            <img class="slide"        src="IMG_6669.JPG">
+            <img class="slide"        src="IMG_6950.JPG">
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// ══════════════════════════════════════
+//  SCREEN 1 → 2  (Password)
+// ══════════════════════════════════════
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if (input === "29102021") {
+        const pw  = document.getElementById("passwordScreen");
+        const let_ = document.getElementById("letterScreen");
+
+        pw.style.transition = "opacity 0.7s ease";
+        pw.style.opacity    = "0";
+
+        setTimeout(() => {
+            pw.style.display   = "none";
+            let_.style.display = "flex";
+            let_.style.opacity = "0";
+            let_.style.transition = "opacity 0.7s ease";
+            setTimeout(() => { let_.style.opacity = "1"; }, 30);
+            startBgPetals();
+        }, 700);
+
+    } else {
+        document.getElementById("errorMessage").innerText = "Wrong password 💔";
+        const inp = document.getElementById("passwordInput");
+        inp.style.outline = "2px solid #ff006e";
+        setTimeout(() => { inp.style.outline = ""; }, 1000);
+    }
+}
+
+// ══════════════════════════════════════
+//  SCREEN 2 — Envelope open
+// ══════════════════════════════════════
+let envelopeOpened = false;
+
+function openEnvelope() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+
+    document.getElementById("flap").classList.add("open");
+    document.getElementById("seal").textContent = "💕";
+    document.getElementById("openHint").style.opacity = "0";
+    document.getElementById("envelopeWrap").style.cursor = "default";
+
+    setTimeout(() => {
+        document.getElementById("letterCard").classList.add("visible");
+    }, 420);
+
+    burstPetals(26);
+}
+
+// ══════════════════════════════════════
+//  SCREEN 2 → 3  (Continue)
+// ══════════════════════════════════════
+function goToMainSite() {
+    const ls = document.getElementById("letterScreen");
+    const mc = document.getElementById("mainContent");
+
+    ls.style.transition = "opacity 0.7s ease";
+    ls.style.opacity    = "0";
+
+    setTimeout(() => {
+        ls.style.display  = "none";
+        mc.style.display  = "block";
+        mc.style.opacity  = "0";
+        mc.style.transition = "opacity 0.7s ease";
+        setTimeout(() => { mc.style.opacity = "1"; }, 30);
+        startSite();
+    }, 700);
+}
+
+// ══════════════════════════════════════
+//  MAIN SITE
+// ══════════════════════════════════════
+function startSite() {
+    revealOnScroll();
+    typeEffect();
+    updateDayCounter();
+}
+
+// Scroll reveal
+function revealOnScroll() {
+    document.querySelectorAll(".section").forEach(s => {
+        if (s.getBoundingClientRect().top < window.innerHeight - 100)
+            s.classList.add("show");
+    });
+}
+window.addEventListener("scroll", revealOnScroll);
+
+// Typing effect
+const typingText = "Will you always be mine? 💍";
+let typingIndex  = 0;
+function typeEffect() {
+    const el = document.getElementById("proposalText");
+    if (el && typingIndex < typingText.length) {
+        el.innerHTML += typingText.charAt(typingIndex++);
+        setTimeout(typeEffect, 70);
+    }
+}
+
+// Slideshow
+let slideIndex = 0;
+const slides   = document.querySelectorAll(".slide");
+function showSlides() {
+    slides.forEach(s => s.classList.remove("active"));
+    slideIndex = (slideIndex % slides.length) + 1;
+    slides[slideIndex - 1].classList.add("active");
+    setTimeout(showSlides, 3000);
+}
+showSlides();
+
+// Always-on petals (main site)
+setInterval(() => {
+    spawnPetal("🌸", 22, 6, 11);
+}, 900);
+
+// ══════════════════════════════════════
+//  PETALS HELPERS
+// ══════════════════════════════════════
+const petalEmojis = ["🌸","🌺","💗","🌷","💕","✨"];
+
+function spawnPetal(emoji, sizeBase, durMin, durMax) {
+    const p = document.createElement("div");
+    p.className   = "floating-petal";
+    p.textContent = emoji || petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left  = Math.random() * 100 + "vw";
+    p.style.animationDuration = (Math.random() * (durMax - durMin) + durMin) + "s";
+    p.style.fontSize = (sizeBase || 18) + "px";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), (durMax + 1) * 1000);
+}
+
+function startBgPetals() {
+    setInterval(() => spawnPetal(null, 16, 7, 12), 1100);
+}
+
+function burstPetals(count) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnPetal(null, Math.random() * 10 + 14, 4, 7), i * 85);
+    }
+}
+
+// ══════════════════════════════════════
+//  CELEBRATION
+// ══════════════════════════════════════
+function celebration() {
+    for (let i = 0; i < 120; i++) {
+        const p   = document.createElement("div");
+        p.classList.add("firework");
+        p.style.left = "50%";
+        p.style.top  = "50%";
+        const angle = Math.random() * 360;
+        const dist  = Math.random() * 300;
+        p.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
+        ], { duration: 1200 });
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1200);
+    }
+    setTimeout(() => {
+        document.body.innerHTML = `
+            <div class="yes-screen">
+                <h1>She Said Yes 💕</h1>
+                <p>Forever starts now.</p>
+            </div>`;
+    }, 1500);
+}
+
+// ══════════════════════════════════════
+//  DAY COUNTER
+// ══════════════════════════════════════
+function updateDayCounter() {
+    const diff = new Date() - new Date("October 29, 2021");
+    document.getElementById("dayCounter").innerText =
+        `Together for ${Math.floor(diff / 86400000)} days ❤️`;
+}
+
+</script>
+</body>
+</html>
